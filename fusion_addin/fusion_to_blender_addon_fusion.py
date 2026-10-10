@@ -498,7 +498,12 @@ def _find_nav_toolbar():
 #
 # Not present in the free installer's layout, which installs the Blender side
 # directly. Nothing is found, so no button is built. Same code, both builds.
-_BLENDER_ADDON_NAMES = ("bridge_pro.zip", "fusion_to_blender_addon_blender.zip")
+#
+# blender_addon_bridge_pro.zip is the App Store bundle's name for it -- a
+# reviewer asked what the zip was for, and the name now says. bridge_pro.zip
+# stays for the Gumroad installer.
+_BLENDER_ADDON_NAMES = ("blender_addon_bridge_pro.zip", "bridge_pro.zip",
+                        "fusion_to_blender_addon_blender.zip")
 
 
 def _find_blender_addon_zip():
