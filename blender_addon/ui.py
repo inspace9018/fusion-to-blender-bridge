@@ -240,6 +240,17 @@ class FTB_PT_MainPanel(bpy.types.Panel):
             info_col.label(text=f"  {t('surface_tol')}:  {info[0]}", icon="DOT")
             info_col.label(text=f"  {t('normal_angle')}:  {info[1]}", icon="DOT")
 
+        # Names where Ultra and Custom went. The line lives in promo.py, which
+        # build_extension.py drops, so the extensions-platform build draws no
+        # commercial mention here at all (ToS 6.1 / 6.3). It also hides itself
+        # once Pro is installed, where the dropdown has all five items anyway.
+        try:
+            from .promo import draw_quality_hint
+        except ImportError:
+            pass
+        else:
+            draw_quality_hint(q_box, scene)
+
         layout.separator(factor=0.5)
 
         # ── Coordinate System toggle ──────────────────────────────────────────

@@ -29,6 +29,25 @@ from . import i18n
 from .i18n import t
 
 i18n._STRINGS.update({
+    # ── Bridge Pro (the paid build of this same add-on) ───────────────────────
+    # Lite drops four things into Pro (see LITE_SCOPE.md). Until now none of
+    # them said so: the Mesh Quality dropdown simply had two fewer items and
+    # the other three never appeared as a control at all, so a Lite user had
+    # no way to learn the paid build does them. These strings are that notice.
+    "pro_panel_lead":       {"ko": "Fusion 이 아는 것까지 함께 가져옵니다",
+                             "en": "Brings across what Fusion knows too"},
+    "pro_feat_colour":      {"ko": "Fusion Appearance 색 → Blender 머티리얼",
+                             "en": "Fusion Appearance colours as materials"},
+    "pro_feat_joints":      {"ko": "조인트가 컨트롤로 — 돌리면 자식 바디가 따라옴",
+                             "en": "Joints as controls — rotate, child follows"},
+    "pro_feat_edges":       {"ko": "Sharp · Seam 을 실제 CAD 면 경계에",
+                             "en": "Sharp & Seam on real CAD face boundaries"},
+    "pro_feat_topo":        {"ko": "Ultra · Custom 메시 품질 · 면 약 25% 감소",
+                             "en": "Ultra & Custom quality · ~25% fewer faces"},
+    "pro_get_button":       {"ko": "Bridge Pro 보러 가기  →",
+                             "en": "Get Bridge Pro  →"},
+    "pro_quality_hint":     {"ko": "Ultra · Custom 은 Bridge Pro 에 있습니다",
+                             "en": "Ultra & Custom are in Bridge Pro"},
     # ── ID Studio teaser (paid companion add-on) ─────────────────────────────
     "ids_teaser_audience":  {"ko": "제품 디자이너를 위한 렌더 스튜디오",
                              "en": "A render studio for product designers"},
@@ -45,6 +64,55 @@ i18n._STRINGS.update({
     "ids_tagline":          {"ko": "싱크한 모델을 완성된 제품샷으로.",
                              "en": "From synced model to finished product shots."},
 })
+
+# ─── Bridge Pro (shipping today, so this one is on) ──────────────────────────
+# Gumroad rather than Superhive: Gumroad hands the seller the buyer's email, so
+# a sale here also starts the only customer list this project has. The tag is
+# what tells a Gumroad view from this panel apart from one that came from the
+# README or a marketplace listing.
+BRIDGE_PRO_URL = ("https://nexuslabmain.gumroad.com/l/fusion-to-blender-bridge"
+                  "?utm_source=lite_addon&utm_medium=panel&utm_campaign=bridge_pro")
+
+
+def _bridge_pro_installed(scene=None) -> bool:
+    """True when this file is running inside the paid build, or beside it.
+
+    Two signals, because Pro can arrive either way. Vendored: Pro ships this
+    package inside itself, and __init__ sets VENDORED at import. Side by side:
+    Pro registers its own five-item quality property on the Scene, which is the
+    same flag ui.py already uses to decide which dropdown to bind.
+
+    `scene` is passed in by both callers, which have one from Blender already;
+    bpy.context is only the fallback, since a panel's context is the reliable
+    one and bpy.context can be in a different state during registration.
+    """
+    try:
+        from . import VENDORED
+        if VENDORED:
+            return True
+    except Exception:
+        pass
+    try:
+        if scene is None:
+            scene = bpy.context.scene
+        return hasattr(scene, "bpro_mesh_quality")
+    except Exception:
+        return False
+
+
+def draw_quality_hint(layout, scene) -> None:
+    """One line under Mesh Quality naming where Ultra and Custom went.
+
+    Called from ui.py through a try/except: this module is left out of the
+    extensions-platform build, so on that platform the import fails and no
+    commercial mention is drawn (ToS 6.1 / 6.3).
+    """
+    if _bridge_pro_installed(scene):
+        return
+    row = layout.column(align=True)
+    row.scale_y = 0.7
+    row.label(text=t("pro_quality_hint"), icon="INFO")
+
 
 # ─── ID Studio upsell teaser (auto-hides once the paid add-on is installed) ───
 # Hidden until ID Studio is actually for sale: flip PRO_TEASER_ENABLED to True
@@ -94,4 +162,38 @@ class FTB_PT_ProPanel(bpy.types.Panel):
         layout.label(text=t("ids_tagline"))
 
 
-PROMO_PANEL_CLASSES = [FTB_PT_ProPanel]
+class FTB_PT_BridgeProPanel(bpy.types.Panel):
+    """The four Lite-to-Pro differences, in the sidebar they are missing from.
+
+    Closed by default and gone entirely once Pro is installed: the point is to
+    be findable by someone who wondered where a feature went, not to be read
+    again by someone who already paid.
+    """
+    bl_idname   = "FTB_PT_bridge_pro_panel"
+    bl_label    = "Bridge Pro"
+    bl_space_type  = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category    = "Fusion 360"
+    bl_options     = {"DEFAULT_CLOSED"}
+
+    @classmethod
+    def poll(cls, context):
+        return not _bridge_pro_installed(getattr(context, "scene", None))
+
+    def draw(self, context):
+        layout = self.layout
+        box = layout.box()
+        box.label(text=t("pro_panel_lead"), icon="FUND")
+        col = box.column(align=True)
+        col.scale_y = 0.85
+        col.label(text=t("pro_feat_colour"), icon="MATERIAL")
+        col.label(text=t("pro_feat_joints"), icon="CONSTRAINT")
+        col.label(text=t("pro_feat_edges"), icon="EDGESEL")
+        col.label(text=t("pro_feat_topo"), icon="MESH_DATA")
+        row = layout.row()
+        row.scale_y = 1.3
+        row.operator("wm.url_open", text=t("pro_get_button"),
+                     icon="URL").url = BRIDGE_PRO_URL
+
+
+PROMO_PANEL_CLASSES = [FTB_PT_BridgeProPanel, FTB_PT_ProPanel]
