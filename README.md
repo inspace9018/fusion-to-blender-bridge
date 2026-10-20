@@ -78,7 +78,7 @@ Fusion에서 모델을 수정하고 Blender에서 **Sync** 한 번 누르면, �
 > | | 하는 일 | |
 > |---|---|:---:|
 > | **Bridge** (이 저장소) | Fusion ↔ Blender 동기화와 보존 | **무료** |
-> | **[Bridge Pro](https://nexuslabmain.gumroad.com/l/fusion-to-blender-bridge)** | **이 브리지 + Fusion이 아는 것** — 색 · 움직임 · 모서리 · 정밀도 · 토폴로지 | 원하는 만큼 결제, 최소 $15 |
+> | **[Bridge Pro](https://nexuslabmain.gumroad.com/l/fusion-to-blender-bridge)** | **이 브리지 + Fusion이 아는 것** — 색 · 움직임 · 모서리 · 정밀도 · 토폴로지 | Gumroad $35 · Superhive $39 |
 >
 > Bridge Pro는 이 애드온을 **품고 있는 별도 애드온**입니다. 사면 이걸 지우고 그것 하나만
 > 씁니다(설치 프로그램이 알아서 합니다). 둘 다 켜면 모델이 두 번씩 들어옵니다.
@@ -279,11 +279,13 @@ Edit your model in Fusion, hit **Sync** in Blender. The geometry updates. Your M
 > | | What it does | |
 > |---|---|:---:|
 > | **Bridge** (this repo) | Fusion ↔ Blender sync and preservation | **Free** |
-> | **[Bridge Pro](https://nexuslabmain.gumroad.com/l/fusion-to-blender-bridge)** | **This bridge plus everything Fusion knows** — colour, motion, edges, precision, topology | Pay what you want, $15 minimum |
+> | **[Bridge Pro](https://nexuslabmain.gumroad.com/l/fusion-to-blender-bridge)** | **This bridge plus everything Fusion knows** — colour, motion, edges, precision, topology | $35 on Gumroad, $39 on Superhive |
 >
 > Bridge Pro is a separate add-on that *contains* this one. Buying it replaces
 > this: the installer removes it for you. Do not enable both -- the model would
 > come in twice.
+>
+> Changed a Fusion design after setting up materials in Blender? I'd like to hear how that went. Three short questions here: https://github.com/inspace9018/fusion-to-blender-bridge/issues/new?template=feedback.md
 >
 > **What Bridge Pro adds on top of the free Bridge:**
 > - Imports Fusion's **Appearance (colour)** directly, not just geometry
