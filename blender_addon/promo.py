@@ -42,6 +42,8 @@ i18n._STRINGS.update({
                              "en": "Joints as controls — rotate, child follows"},
     "pro_feat_edges":       {"ko": "Sharp · Seam 을 실제 CAD 면 경계에",
                              "en": "Sharp & Seam on real CAD face boundaries"},
+    "pro_feat_fillet":      {"ko": "날카로운 CAD 모서리에 mm 단위 Auto Fillet",
+                             "en": "Auto Fillet on sharp CAD edges, in mm"},
     "pro_feat_topo":        {"ko": "Ultra · Custom 메시 품질 · 면 약 25% 감소",
                              "en": "Ultra & Custom quality · ~25% fewer faces"},
     "pro_get_button":       {"ko": "Bridge Pro 보러 가기  →",
@@ -189,6 +191,7 @@ class FTB_PT_BridgeProPanel(bpy.types.Panel):
         col.label(text=t("pro_feat_colour"), icon="MATERIAL")
         col.label(text=t("pro_feat_joints"), icon="CONSTRAINT")
         col.label(text=t("pro_feat_edges"), icon="EDGESEL")
+        col.label(text=t("pro_feat_fillet"), icon="MOD_BEVEL")
         col.label(text=t("pro_feat_topo"), icon="MESH_DATA")
         row = layout.row()
         row.scale_y = 1.3
