@@ -4,3 +4,8 @@
 *.command   text eol=lf
 *.sh        text eol=lf
 installer/README.txt text eol=crlf
+
+# The ribbon icons. Git guesses right on its own today, but a guess is a thin
+# thing to rest on when the failure mode is a PNG silently rewritten into one
+# Fusion will not draw -- which looks exactly like having no icon at all.
+*.png       binary
