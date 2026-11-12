@@ -1,65 +1,61 @@
 # Privacy Policy — Fusion to Blender Bridge
 
-**This software collects no data.** Nothing is sent to us or to anyone else.
+**The bridge does not send analytics or model data to a developer-operated server.** Live sync is local. Optional STEP installation and links you click can make external requests, as described below.
 
 This policy covers Fusion to Blender Bridge in all its forms: the Fusion 360
 add-in, the Blender add-on (free and paid builds), and the installer that sets
-them up.
+them up. Fusion's own account and connectivity requirements are separate.
 
 ## 1. What data the app collects
 
-None.
-
-The software does not collect, transmit, store or share any information about
-you, your computer, your Autodesk account, or the documents you open. It
-contains no analytics, no crash reporting, no usage tracking, no account
-system and no licence check.
+The bridge contains no analytics, automatic crash reporting, usage tracking,
+separate account system or licence-server check. It processes model data and
+stores settings and diagnostic logs locally. We do not receive those files
+automatically. You may choose to send a diagnostic log when requesting support.
 
 ## 2. How data is handled and used
 
-No data is collected, so there is nothing to describe under collection. For
-transparency, here is everything the software touches:
-
-- The Fusion 360 add-in reads the design document you have open — body
-  geometry, component structure, transforms, visibility, appearance names with
-  their colour and finish properties, and joint definitions. It reads only
-  when Blender asks, and it never writes to your document.
-- That data travels over a local socket on `127.0.0.1` to Blender running on
-  the **same computer**, where it becomes your Blender scene. It is not sent
-  anywhere else, and the bridge itself makes no outbound network connections.
-- One optional feature reaches the internet: the STEP-support installer, which
-  -- only when you press its button -- downloads the third-party `cadquery-ocp`
-  package from PyPI (pypi.org / files.pythonhosted.org) using pip. No data
-  about you or your documents is sent; it is a package download, TLS
-  verification is never bypassed, and nothing runs without your click.
-- Settings you choose (language, port, quality) are stored locally on your own
-  machine, inside Fusion's and Blender's own configuration storage.
-- The Fusion add-in writes a **diagnostic log** to a text file on your own
-  machine — see section 4, which says exactly what is in it and how to remove
-  it.
+- The Fusion add-in reads the open design document when Blender requests a sync:
+  geometry, component structure, transforms, visibility, appearance properties
+  and joint definitions. The bridge does not modify the Fusion design.
+- Live-sync data travels over a local socket at `127.0.0.1:9080` to Blender on
+  the same computer. This sync does not upload model data to an external server.
+- After you choose Install STEP Support and confirm, Blender's Python runs pip
+  to download `cadquery-ocp` and its dependencies into the Python user directory.
+  It uses the configured package index, normally PyPI. Download and installation
+  sizes depend on platform and version. TLS certificate verification remains
+  enabled, including when retrying with the system certificate store.
+- After installation, STEP files are processed locally. The package installation
+  command does not upload your design documents.
+- Documentation, privacy and Pro links open external websites in your browser
+  when you click them.
+- Settings and diagnostic logs remain on your computer. See section 4 for their
+  contents and retention.
 
 ## 3. Third parties
 
-**No data is shared with any third party, so there is no third party that
-would need to provide equivalent protection.** There are no analytics
-providers, advertising networks, third-party SDKs, or affiliated companies
-(parent, subsidiary or related entity) receiving anything from this software.
-There is no back end: we operate no server that this software talks to.
+We operate no server that receives the bridge's model data or usage analytics.
 
-One honest qualification. If — and only if — you press the button that
-installs STEP support, your computer makes an HTTPS request to PyPI to
-download the `cadquery-ocp` package. As with every request any computer makes
-to any website, **PyPI sees the IP address the request came from.** Nothing
-about you, your account or your documents is sent; it is the same anonymous
-package request that any `pip install` produces, and what PyPI does with its
-own server logs is governed by the Python Software Foundation's privacy
-policy, not by us. If you would rather not make that request, do not press
-that button — every other feature works without it.
+When you confirm STEP installation, the configured package index and download
+hosts receive your IP address and ordinary package-request information.
+The default is PyPI (`pypi.org` and `files.pythonhosted.org`); custom pip
+configuration may use a different index or proxy. Those providers' own privacy
+policies govern their request logs. PyPI's policy is available at
+<https://policies.python.org/pypi.org/Privacy-Notice/>.
+
+When you click a documentation, privacy or Pro link, the destination website
+receives a normal browser request under its own privacy policy. These requests
+are distinct from local model sync.
+
+You can use live sync without installing STEP support or opening these links.
+The core installer copies the bundled add-on files locally; optional STEP
+dependency installation is a separate network operation.
 
 ## 4. Retention — what is kept, where, and for how long
 
-We keep nothing, because we receive nothing. Everything below stays on your
-own machine until you delete it.
+The bridge does not automatically send us the files listed below. They stay on
+your own machine until you delete them. External providers may retain request
+logs under their own policies, as described in section 3.
 
 | What | Where (Windows) | Kept for |
 |---|---|---|
@@ -86,11 +82,11 @@ you straight to it.
 
 ## 5. Deleting your data, and withdrawing consent
 
-**There is no collection consent to withdraw,** because nothing is collected
-and nothing is switched on that would collect it.
+The bridge has no analytics collection to opt out of. Optional STEP downloads
+require your confirmation, and external links open only when clicked.
 
 The one action that asks for your consent is the STEP-support install. It does
-nothing until you press its button. To undo it, uninstall the downloaded
+nothing until you press its button and confirm. To undo it, uninstall the downloaded
 packages with `pip uninstall cadquery-ocp vtk` — the rest of the software is
 unaffected.
 
@@ -113,9 +109,9 @@ Blender's own preference file and your `.blend` files belong to Blender and to
 you; removing the add-on leaves them intact.
 
 **Requests.** You may still write to <inspace9018@gmail.com> to ask what we
-hold about you, or to ask for deletion. Because we hold nothing, the honest
-answer will be that there is nothing to disclose or erase — and we will say so
-in writing **within 30 days** of your request.
+hold about you, or to ask for deletion. We do not automatically receive bridge usage or model data. If you have sent
+us support correspondence or diagnostic files, identify that correspondence
+so we can review your request. We will respond **within 30 days**.
 
 ## Verifiability
 
@@ -128,4 +124,4 @@ above can be checked by reading the code.
 Questions about this policy: <inspace9018@gmail.com>
 
 Publisher: Nexus Lab
-Last updated: 2026-08-26
+Last updated: 2026-11-12

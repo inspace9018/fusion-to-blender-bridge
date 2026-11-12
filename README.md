@@ -188,14 +188,13 @@ Step 5    Fusion에서 모델 수정 → 다시 Sync
 
 ## 네트워크
 
-**이 컴퓨터 안에서만 통신합니다.** Fusion과 Blender가 같은 PC에서 돌아가며,
-브리지는 `127.0.0.1:9080`(자기 자신)에만 접속합니다. 인터넷으로 나가지 않고,
-바깥에서 들어올 수도 없습니다. 설정할 주소도 없습니다.
+실시간 동기화는 같은 컴퓨터의 Fusion과 Blender 사이에서 `127.0.0.1:9080`으로 이루어지며, 모델 데이터를 외부 서버에 전송하지 않습니다. 다른 컴퓨터의 Fusion에 연결하는 기능은 1.0.0부터 제공하지 않습니다.
 
-> 보안 프로그램이 이 컴퓨터 안의 통신까지 막는 경우, 포트 9080을 허용해 주세요.
+선택 기능인 STEP 지원을 설치하고 확인하면, Blender의 Python이 pip를 통해 `cadquery-ocp`와 의존성을 설정된 패키지 저장소에서 다운로드합니다. 기본 저장소는 PyPI이며 TLS 인증서 검증을 유지합니다. 다운로드·설치 용량은 환경에 따라 달라집니다. 설치 후 STEP 변환은 로컬에서 처리됩니다.
 
-<sub>1.0.0부터 다른 PC의 Fusion에 붙는 기능은 없앴습니다. 쓰는 분이 없었고,
-그 기능 하나 때문에 인터넷 권한과 방화벽 구멍이 필요했습니다.</sub>
+문서·개인정보·Pro 링크를 클릭하면 외부 웹페이지가 열립니다. 패키지 저장소와 방문한 웹사이트에는 IP 주소 등 일반적인 요청 정보가 전달됩니다. Fusion 자체의 계정·네트워크 요구사항은 별도입니다. 자세한 내용은 [개인정보 처리방침](PRIVACY.md)을 참고하세요.
+
+> 보안 프로그램이 로컬 통신을 차단한다면 해당 프로그램에서 루프백 통신 허용 여부를 확인하세요. 외부 네트워크에 포트 9080을 개방할 필요는 없습니다.
 
 ## 문제 해결
 
@@ -392,14 +391,13 @@ Step 5    Edit model in Fusion → Sync again
 
 ## Network
 
-**Everything stays on this machine.** Fusion and Blender run on the same PC, and the
-bridge only ever connects to `127.0.0.1:9080`, which is itself. Nothing leaves for
-the internet, nothing can reach in, and there is no address to configure.
+Live sync transfers model data locally between Fusion and Blender on the same computer at `127.0.0.1:9080`. It does not upload model data to an external server. Connecting to Fusion on another computer has not been supported since 1.0.0.
 
-> If security software polices loopback traffic too, allow port 9080.
+Optional STEP support requires a download: after you choose Install STEP Support and confirm, Blender's Python uses pip to download `cadquery-ocp` and its dependencies from the configured package index, normally PyPI. TLS certificate verification remains enabled. Download and installation sizes vary. STEP conversion runs locally after installation.
 
-<sub>Connecting to Fusion on another PC was dropped in 1.0.0. Nobody used it, and it
-was the only reason the add-on needed internet permission and a firewall hole.</sub>
+Documentation, privacy and Pro links open external websites when clicked. Package repositories and websites you visit receive ordinary request information such as your IP address. Fusion's own account and connectivity requirements are separate. See [PRIVACY.md](PRIVACY.md) for details.
+
+> If security software blocks local traffic, check its loopback rules. You do not need to expose port 9080 to an external network.
 
 ## Troubleshooting
 

@@ -130,8 +130,9 @@ class FTBPreferences(bpy.types.AddonPreferences):
         name="Auto-connect on startup",
         description=(
             "Connect to the Fusion bridge when Blender starts, so you can go\n"
-            "straight to Sync. Fusion runs on this same computer, so this only\n"
-            "ever talks to 127.0.0.1 — it never reaches the internet."
+            "straight to Sync. Live sync uses 127.0.0.1 on this computer.\n"
+            "Optional STEP installation downloads dependencies after confirmation;\n"
+            "documentation and Pro links open external websites when clicked."
         ),
         default=True,
     )
